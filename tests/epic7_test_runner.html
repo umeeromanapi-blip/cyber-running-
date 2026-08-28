@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Epic 7 Test Runner — Advanced Endless Runner</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void     : #070a13;
+      --bg-card     : rgba(13, 20, 36, 0.92);
+      --glass-border: rgba(0, 242, 254, 0.25);
+      --neon-cyan   : #00f2fe;
+      --neon-gold   : #ffd166;
+      --neon-emerald: #06d6a0;
+      --neon-magenta: #f72585;
+      --text-primary: #f8fafc;
+      --text-muted  : #64748b;
+      --font-display: 'Orbitron', monospace;
+      --font-heading: 'Rajdhani', sans-serif;
+      --font-body   : 'Inter', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      min-height: 100vh;
+      padding: 32px 20px;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -30%;
+      right: -20%;
+      width: 80%;
+      height: 80%;
+      background: radial-gradient(ellipse, rgba(247,37,133,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .runner-header { text-align: center; margin-bottom: 40px; }
+    .runner-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--neon-magenta);
+      text-shadow: 0 0 24px rgba(247,37,133,0.5);
+      letter-spacing: 3px;
+    }
+    .runner-subtitle {
+      font-family: var(--font-heading);
+      font-size: 14px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin-top: 6px;
+    }
+    .epic-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--neon-magenta), var(--neon-cyan));
+      color: #000;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 20px;
+      letter-spacing: 2px;
+      margin-top: 12px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto 32px;
+    }
+    .summary-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .summary-val { font-family: var(--font-display); font-size: 36px; font-weight: 900; }
+    .summary-label {
+      font-family: var(--font-heading);
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .run-section { text-align: center; margin-bottom: 32px; }
+    .btn-run {
+      background: linear-gradient(135deg, var(--neon-magenta), #7209b7);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 56px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 32px rgba(247,37,133,0.3);
+    }
+    .btn-run:hover { transform: scale(1.05); box-shadow: 0 0 48px rgba(247,37,133,0.5); }
+    .btn-run:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .progress-wrap { max-width: 500px; margin: 16px auto 0; }
+    .progress-bg   { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--neon-magenta), var(--neon-cyan)); border-radius: 3px; width: 0%; transition: width 0.3s; }
+
+    .results-container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 48px 1fr auto auto;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.3s;
+      backdrop-filter: blur(12px);
+    }
+    .test-card.visible { opacity: 1; transform: translateY(0); }
+    .test-card.passed  { border-color: rgba(6,214,160,0.3); }
+    .test-card.failed  { border-color: rgba(247,37,133,0.4); background: rgba(247,37,133,0.05); }
+
+    .test-status-icon { font-size: 24px; text-align: center; }
+    .test-id { font-family: var(--font-display); font-size: 11px; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 4px; }
+    .test-name { font-family: var(--font-heading); font-size: 15px; font-weight: 600; }
+    .test-error {
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: var(--neon-magenta);
+      margin-top: 6px;
+      background: rgba(247,37,133,0.08);
+      padding: 6px 10px;
+      border-radius: 6px;
+      border-left: 3px solid var(--neon-magenta);
+    }
+    .test-badge {
+      font-family: var(--font-heading);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .badge-passed { background: rgba(6,214,160,0.15); color: var(--neon-emerald); border: 1px solid rgba(6,214,160,0.3); }
+    .badge-failed { background: rgba(247,37,133,0.15); color: var(--neon-magenta); border: 1px solid rgba(247,37,133,0.3); }
+    .test-time { font-family: var(--font-heading); font-size: 12px; color: var(--text-muted); }
+
+    .final-verdict {
+      max-width: 900px;
+      margin: 28px auto 0;
+      padding: 24px;
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .verdict-pass { background: rgba(6,214,160,0.1); border: 2px solid var(--neon-emerald); color: var(--neon-emerald); }
+    .verdict-fail { background: rgba(247,37,133,0.1); border: 2px solid var(--neon-magenta); color: var(--neon-magenta); }
+
+    .spec-panel {
+      max-width: 900px;
+      margin: 32px auto 0;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+    }
+    .spec-title {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--neon-magenta);
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table th { text-align: left; padding: 8px 12px; font-family: var(--font-heading); font-size: 10px; letter-spacing: 2px; color: var(--text-muted); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .spec-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .tag { display: inline-block; background: rgba(247,37,133,0.1); color: var(--neon-magenta); border: 1px solid rgba(247,37,133,0.2); padding: 2px 8px; border-radius: 4px; font-size: 10px; font-family: var(--font-heading); font-weight: 700; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="runner-header">
+    <div class="runner-title">⚔️ EPIC 7 TEST RUNNER</div>
+    <div class="runner-subtitle">ADVANCED ENDLESS RUNNER — 1v1 DUELS, IDENTITY & REPLAY QA SUITE</div>
+    <div class="epic-badge">EPIC 7 · IEEE 829-2008 · 10 TEST CASES</div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-val" id="val-total" style="color:var(--neon-magenta);">10</div>
+      <div class="summary-label">TOTAL TESTS</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-val" id="val-passed" style="color:var(--neon-emerald);">—</div>
+      <div class="summary-label">PASSED</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-val" id="val-failed" style="color:var(--neon-magenta);">—</div>
+      <div class="summary-label">FAILED</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-val" id="val-duration" style="color:var(--neon-gold);">—</div>
+      <div class="summary-label">DURATION (ms)</div>
+    </div>
+  </div>
+
+  <!-- Run Button -->
+  <div class="run-section">
+    <button class="btn-run" id="btn-run-tests">▶ RUN ALL EPIC 7 TESTS</button>
+    <div class="progress-wrap">
+      <div class="progress-bg"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="results-container" id="results-container"></div>
+
+  <!-- Final Verdict -->
+  <div class="final-verdict" id="final-verdict"></div>
+
+  <!-- Spec Panel -->
+  <div class="spec-panel">
+    <div class="spec-title">📋 EPIC 7 TEST SPECIFICATION MATRIX</div>
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>TEST ID</th>
+          <th>COMPONENT</th>
+          <th>SCENARIO</th>
+          <th>EXPECTED</th>
+          <th>MILESTONE</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>EPIC7-01</b></td><td>ProfileManager</td><td>Username validation & length bounds check</td><td>Valid accepted, <3 rejected</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-02</b></td><td>ProfileManager</td><td>Equip custom avatar icon</td><td>Avatar saved in profile</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-03</b></td><td>ProfileManager</td><td>Title level requirement lock/unlock</td><td>Lvl 12 allows Lvl 10 title, locks Lvl 20</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-04</b></td><td>ProfileManager</td><td>Career lifetime stats accumulation</td><td>Distance, coins, near misses, perfect runs accumulate</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-05</b></td><td>ProfileManager</td><td>Cloud account email linking</td><td>AccountType upgrades to CLOUD_SYNCED</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-06</b></td><td>MultiplayerSocketHub</td><td>Matchmaking finds ranked rival for 3,000m sprint</td><td>Duel object with ELO rival & 3000m target</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-07</b></td><td>MultiplayerSocketHub</td><td>1v1 telemetry calculates +/- lead distance delta</td><td>Delta meters & player progress computed</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-08</b></td><td>MultiplayerSocketHub</td><td>Reaching 3,000m sprint mark triggers VICTORY</td><td>State transitions to VICTORY</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-09</b></td><td>Replay Theater</td><td>Replay metadata catalog & JSON telemetry export schema</td><td>HMAC verified token in exported payload</td><td><span class="tag">EPIC 7</span></td></tr>
+        <tr><td><b>EPIC7-10</b></td><td>Accessibility</td><td>Colorblind filters (Protanopia, Deuteranopia, Tritanopia)</td><td>4 options supported in visual matrix</td><td><span class="tag">EPIC 7</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script type="module">
+    import { Epic7TestFramework, registerEpic7Tests } from './epic7_tests.js';
+
+    const btn      = document.getElementById('btn-run-tests');
+    const container= document.getElementById('results-container');
+    const progress = document.getElementById('progress-fill');
+    const verdict  = document.getElementById('final-verdict');
+
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      container.innerHTML = '';
+      verdict.style.display = 'none';
+      progress.style.width = '0%';
+
+      document.getElementById('val-passed').innerText = '—';
+      document.getElementById('val-failed').innerText = '—';
+      document.getElementById('val-duration').innerText = '—';
+
+      const tf = new Epic7TestFramework();
+      registerEpic7Tests(tf);
+
+      const total = tf.tests.length;
+      let done = 0;
+      const startAll = performance.now();
+
+      const summary = await tf.runAll((result) => {
+        done++;
+        progress.style.width = Math.round((done / total) * 100) + '%';
+
+        const card = document.createElement('div');
+        card.className = `test-card ${result.status === 'PASSED' ? 'passed' : 'failed'}`;
+        card.innerHTML = `
+          <div class="test-status-icon">${result.status === 'PASSED' ? '✅' : '❌'}</div>
+          <div class="test-info">
+            <div class="test-id">${result.id}</div>
+            <div class="test-name">${result.name}</div>
+            ${result.error ? `<div class="test-error">⚠️ ${result.error}</div>` : ''}
+          </div>
+          <div class="test-time">${result.ms}ms</div>
+          <div class="test-badge ${result.status === 'PASSED' ? 'badge-passed' : 'badge-failed'}">${result.status}</div>
+        `;
+        container.appendChild(card);
+        requestAnimationFrame(() => card.classList.add('visible'));
+      });
+
+      const totalDuration = (performance.now() - startAll).toFixed(1);
+
+      document.getElementById('val-passed').innerText   = summary.passed;
+      document.getElementById('val-failed').innerText   = summary.failed;
+      document.getElementById('val-duration').innerText = totalDuration;
+
+      verdict.style.display = 'block';
+      if (summary.failed === 0) {
+        verdict.className = 'final-verdict verdict-pass';
+        verdict.innerHTML = `✅ ALL ${summary.passed} / ${summary.total} TESTS PASSED — EPIC 7 CERTIFIED`;
+      } else {
+        verdict.className = 'final-verdict verdict-fail';
+        verdict.innerHTML = `❌ ${summary.failed} TEST(S) FAILED — ${summary.passed} / ${summary.total} PASSED`;
+      }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>

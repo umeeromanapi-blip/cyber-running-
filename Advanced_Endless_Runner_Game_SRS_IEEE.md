@@ -1,592 +1,258 @@
-**Software Requirements Specification (SRS)**
-
-**Advanced Endless Runner Game**
-
-*IEEE-Style SRS Document \| Version 1.0*
-
-# 1. Introduction
-
-## 1.1 Purpose
-
-The purpose of the Advanced Endless Runner Game is to provide an
-interactive and engaging running game in which a player continuously
-runs through an endless environment, avoids obstacles, collects coins
-and power-ups, completes missions, earns XP, and attempts to achieve a
-high score. The system also includes an extra-chance/revive mechanism
-and an AI-based dynamic difficulty feature.
-
-## 1.2 Scope
-
-The system will include the following major features:
-
--   Player profile and progress management
-
--   Character selection and customization
-
--   Endless running gameplay
-
--   Obstacle generation and collision detection
-
--   Coins, rewards, and power-ups
-
--   Lives and revive/extra-chance system
-
--   Score, XP, and level system
-
--   Daily/weekly missions
-
--   Achievements
-
--   Multiple game modes
-
--   Multiple environments/worlds
-
--   Leaderboard
-
--   AI-based dynamic difficulty
-
--   Game settings and audio controls
-
-## 1.3 Definitions and Abbreviations
-
-  -----------------------------------------------------------------------
-  Term                                Meaning
-  ----------------------------------- -----------------------------------
-  SRS                                 Software Requirements Specification
-
-  UI                                  User Interface
-
-  AI                                  Artificial Intelligence
-
-  XP                                  Experience Points
-
-  FR                                  Functional Requirement
-
-  NFR                                 Non-Functional Requirement
-
-  Revive                              A feature that allows the player to
-                                      continue after failing
-
-  Power-up                            A temporary special ability that
-                                      helps the player
-
-  Leaderboard                         A ranking of players according to
-                                      their scores
-  -----------------------------------------------------------------------
-
-## 1.4 References
-
-The document follows an IEEE-style Software Requirements Specification
-structure. Implementation-specific references will depend on the
-selected programming language, game engine, database, and development
-framework.
-
-# 2. Overall Description
-
-## 2.1 Product Perspective
-
-The Endless Runner Game is an interactive gaming application. The player
-enters the game, selects a character, environment and game mode, starts
-running, avoids obstacles, collects rewards, and receives a result after
-the run ends. Online leaderboard functionality may use a
-server/database.
-
-## 2.2 Product Functions
-
--   User profile and progress
-
--   Character selection
-
--   Game and obstacle management
-
--   Coin and reward management
-
--   Power-up management
-
--   Score calculation
-
--   Lives and revive system
-
--   XP and level progression
-
--   Missions and achievements
-
--   Leaderboard
-
--   Multiple game modes and environments
-
--   AI difficulty adjustment
-
--   Settings
-
-## 2.3 User Classes
-
-Player: The primary user who plays the game and manages progress.
-
-Administrator (optional): Manages game content, missions, rewards, and
-player/game statistics if an admin panel is implemented.
-
-# 3. System Features and Functional Requirements
-
-Functional requirements define what the system must do. Each requirement
-below is assigned an ID so it can be referenced during development and
-testing.
-
-  -----------------------------------------------------------------------
-  ID                      Feature                 Requirement
-  ----------------------- ----------------------- -----------------------
-  FR-01                   Start Game              The system shall allow
-                                                  the player to start a
-                                                  new game from the main
-                                                  menu.
-
-  FR-02                   Player Movement         The system shall allow
-                                                  the player to move
-                                                  left/right and perform
-                                                  jump and slide actions.
-
-  FR-03                   Endless Environment     The system shall
-                                                  continuously generate
-                                                  the running environment
-                                                  without a fixed
-                                                  endpoint.
-
-  FR-04                   Obstacle Generation     The system shall
-                                                  generate different
-                                                  obstacles during
-                                                  gameplay.
-
-  FR-05                   Collision Detection     The system shall detect
-                                                  collisions between the
-                                                  player and obstacles.
-
-  FR-06                   Coin Collection         The system shall allow
-                                                  the player to collect
-                                                  coins during gameplay.
-
-  FR-07                   Power-ups               The system shall
-                                                  provide temporary
-                                                  power-ups such as
-                                                  shield, magnet, speed
-                                                  boost, and score
-                                                  multiplier.
-
-  FR-08                   Score Calculation       The system shall
-                                                  calculate score based
-                                                  on factors such as
-                                                  distance, coins, and
-                                                  bonuses.
-
-  FR-09                   Lives                   The system shall
-                                                  maintain a configurable
-                                                  number of player lives
-                                                  or chances.
-
-  FR-10                   Revive                  The system shall allow
-                                                  the player to continue
-                                                  a failed run using an
-                                                  available revive,
-                                                  token, or in-game
-                                                  currency.
-
-  FR-11                   Game Over               The system shall
-                                                  display a Game Over
-                                                  screen when the player
-                                                  has no available
-                                                  continuation option.
-
-  FR-12                   XP System               The system shall award
-                                                  XP for gameplay
-                                                  progress, missions, and
-                                                  achievements.
-
-  FR-13                   Level System            The system shall
-                                                  increase the player\'s
-                                                  level when the required
-                                                  XP threshold is
-                                                  reached.
-
-  FR-14                   Missions                The system shall
-                                                  provide daily/weekly or
-                                                  challenge-based
-                                                  missions with rewards.
-
-  FR-15                   Achievements            The system shall track
-                                                  and display
-                                                  achievements earned by
-                                                  the player.
-
-  FR-16                   Character Selection     The system shall allow
-                                                  the player to select
-                                                  and unlock available
-                                                  characters.
-
-  FR-17                   Environment Selection   The system shall allow
-                                                  the player to select
-                                                  unlocked
-                                                  environments/worlds.
-
-  FR-18                   Game Modes              The system shall
-                                                  provide modes such as
-                                                  Classic, Time Attack,
-                                                  Survival, Challenge,
-                                                  Hard, and AI Challenge.
-
-  FR-19                   Leaderboard             The system shall store
-                                                  and display player
-                                                  rankings based on
-                                                  scores.
-
-  FR-20                   AI Difficulty           The system shall adjust
-                                                  game difficulty
-                                                  according to player
-                                                  performance.
-
-  FR-21                   Settings                The system shall
-                                                  provide controls for
-                                                  sound, music, graphics,
-                                                  language, vibration,
-                                                  and other supported
-                                                  settings.
-
-  FR-22                   Save Progress           The system shall save
-                                                  relevant player
-                                                  progress, scores, XP,
-                                                  coins, unlocks, and
-                                                  achievements.
-
-  FR-23                   Restart                 The system shall allow
-                                                  the player to restart a
-                                                  run after Game Over.
-
-  FR-24                   Pause                   The system shall allow
-                                                  the player to pause and
-                                                  resume the game during
-                                                  supported gameplay.
-  -----------------------------------------------------------------------
-
-# 4. Non-Functional Requirements
-
-Non-functional requirements define the quality, performance, security,
-usability, and operational characteristics of the system. They describe
-how well the game should work rather than a specific game action.
-
-  -----------------------------------------------------------------------
-  ID                      Category                Requirement
-  ----------------------- ----------------------- -----------------------
-  NFR-01                  Performance             The game should provide
-                                                  responsive controls and
-                                                  maintain smooth
-                                                  gameplay on supported
-                                                  hardware.
-
-  NFR-02                  Usability               The interface should be
-                                                  clear, consistent, and
-                                                  easy for a new player
-                                                  to understand.
-
-  NFR-03                  Reliability             The system should
-                                                  correctly save and
-                                                  retrieve player
-                                                  progress and should
-                                                  handle unexpected
-                                                  interruptions
-                                                  gracefully where
-                                                  supported.
-
-  NFR-04                  Availability            Online services such as
-                                                  the leaderboard should
-                                                  be available whenever
-                                                  the required
-                                                  server/network service
-                                                  is operational.
-
-  NFR-05                  Security                User account and stored
-                                                  game data should be
-                                                  protected against
-                                                  unauthorized access.
-
-  NFR-06                  Data Integrity          Scores, XP, coins,
-                                                  achievements, and
-                                                  unlocks should not be
-                                                  incorrectly duplicated
-                                                  or lost during normal
-                                                  operation.
-
-  NFR-07                  Compatibility           The application should
-                                                  run on the operating
-                                                  systems/devices defined
-                                                  for the final project
-                                                  release.
-
-  NFR-08                  Maintainability         The software should use
-                                                  modular components so
-                                                  new obstacles,
-                                                  characters, missions,
-                                                  and worlds can be added
-                                                  without major changes
-                                                  to unrelated systems.
-
-  NFR-09                  Scalability             The architecture should
-                                                  allow future features
-                                                  such as additional
-                                                  worlds, online events,
-                                                  and multiplayer.
-
-  NFR-10                  Accessibility           The UI should use
-                                                  readable text, clear
-                                                  controls, and
-                                                  distinguishable
-                                                  interface elements
-                                                  where practical.
-
-  NFR-11                  Resource Efficiency     The game should manage
-                                                  memory, storage,
-                                                  CPU/GPU resources, and
-                                                  network requests
-                                                  efficiently for the
-                                                  supported platform.
-
-  NFR-12                  Error Handling          The system should
-                                                  display understandable
-                                                  messages and recover
-                                                  safely from supported
-                                                  errors.
-  -----------------------------------------------------------------------
-
-# 5. Detailed Game Features
-
-## 5.1 Revive / Extra Chance System
-
-When the player fails, the system shall present available continuation
-options. Depending on the game rules, the player may use a life, revive
-token, or in-game coins to continue the current run. If no valid option
-is available, the system shall show Game Over and provide Restart and
-Main Menu options.
-
-## 5.2 Power-Up System
-
-The game may include Shield, Magnet, Speed Boost, and Score Multiplier
-power-ups. Each power-up shall have a defined effect and duration. The
-UI should show the currently active power-up and, where appropriate, its
-remaining duration.
-
-## 5.3 XP and Level System
-
-Players earn XP through distance, coins, missions, achievements, and
-other defined activities. When the required XP threshold is reached, the
-player level increases and new content may be unlocked.
-
-## 5.4 Mission System
-
-The system shall support mission objectives such as reaching a distance,
-collecting coins, surviving for a time period, or using a power-up.
-Completed missions shall provide predefined rewards.
-
-## 5.5 Achievement System
-
-The system shall track milestone-based achievements and display their
-completion status in the player profile.
-
-## 5.6 AI Smart Difficulty
-
-The game may monitor player performance, such as survival duration,
-collision frequency, and recent success rate. Based on defined rules or
-an AI model, the system can adjust speed, obstacle frequency, or
-challenge complexity.
-
-## 5.7 Multiple Environments
-
-The game may provide City, Forest, Desert, Snow, Volcano, and Space
-environments. Each environment may have its own visuals and obstacles.
-
-## 5.8 Leaderboard
-
-The system shall display rankings using saved scores. The final
-implementation may support local, weekly, monthly, or global rankings.
-
-# 6. User Interface Requirements
-
-The application should provide a consistent and visually clear
-interface. Suggested screens are:
-
--   Splash Screen
-
--   Login/Profile
-
--   Main Menu
-
--   Character Selection
-
--   Environment/World Selection
-
--   Game Mode Selection
-
--   Gameplay Screen
-
--   Pause Screen
-
--   Game Over / Results Screen
-
--   Shop
-
--   Missions
-
--   Achievements
-
--   Leaderboard
-
--   Settings
-
-# 7. Data and Database Requirements
-
-If persistent storage is used, the following logical data entities are
-recommended:
-
--   User: user ID, username, level, XP, coins, high score, and settings
-
--   Game Score: score ID, user ID, score, distance, mode, environment,
-    and date
-
--   Achievement: achievement ID, user ID, achievement name, status, and
-    completion date
-
--   Mission: mission ID, title, objective, progress, reward, and status
-
--   Character: character ID, name, unlock requirement, and availability
-
--   Power-Up: power-up ID, type, effect, duration, and availability
-
-# 8. System Flow
-
-1\. Start
-
-2\. Login / Profile
-
-3\. Main Menu
-
-4\. Select Character
-
-5\. Select Environment
-
-6\. Select Game Mode
-
-7\. Start Game
-
-8\. Run + Jump + Slide
-
-9\. Collect Coins / Power-ups
-
-10\. Avoid Obstacles
-
-11\. Collision?
-
-12\. If No → Continue Running
-
-13\. If Yes → Check Life/Revive
-
-14\. If Revive Available → Continue Game
-
-15\. If No Revive → Game Over
-
-16\. Calculate Score + XP + Rewards
-
-17\. Update Missions / Achievements / Leaderboard
-
-18\. Save Progress
-
-19\. Restart or Return to Main Menu
-
-# 9. Requirements Traceability
-
-A simple traceability approach links major features to their functional
-and non-functional requirements. This helps confirm that every important
-feature can be tested.
-
-  -----------------------------------------------------------------------
-  Feature                 Functional Requirements Non-Functional
-                                                  Requirements
-  ----------------------- ----------------------- -----------------------
-  Gameplay                FR-01 to FR-05          NFR-01, NFR-02, NFR-08
-
-  Coins & Rewards         FR-06, FR-08            NFR-03, NFR-06
-
-  Revive                  FR-09 to FR-11          NFR-02, NFR-04
-
-  Progression             FR-12 to FR-15          NFR-03, NFR-06
-
-  Customization           FR-16 to FR-18          NFR-02, NFR-08
-
-  AI Difficulty           FR-20                   NFR-01, NFR-08, NFR-09
-
-  Leaderboard             FR-19, FR-22            NFR-04, NFR-05, NFR-06
-
-  Settings                FR-21                   NFR-02, NFR-10
-  -----------------------------------------------------------------------
-
-# 10. Future Enhancements
-
--   Multiplayer mode
-
--   Friends and player challenges
-
--   Online events and tournaments
-
--   Seasonal content
-
--   More AI personalization
-
--   Additional characters, power-ups, and worlds
-
--   Cloud synchronization
-
--   Advanced analytics and player statistics
-
-# 11. Version Plan
-
-  -----------------------------------------------------------------------
-  Version                             Planned Features
-  ----------------------------------- -----------------------------------
-  Version 1.0                         Core endless runner, obstacles,
-                                      coins, score, lives, revive,
-                                      power-ups, characters, basic modes,
-                                      XP, missions, achievements,
-                                      leaderboard, environments, and
-                                      settings.
-
-  Version 2.0                         Additional characters, worlds,
-                                      missions, power-ups, improved AI
-                                      difficulty, and expanded rewards.
-
-  Version 3.0                         Advanced AI personalization,
-                                      events, seasonal challenges, and
-                                      improved online features.
-
-  Version 4.0                         Possible multiplayer, friend
-                                      challenges, online competitions,
-                                      and global events.
-  -----------------------------------------------------------------------
-
-# 12. Acceptance Criteria
-
--   The player can start and complete a gameplay session.
-
--   Player movement and obstacle collision work correctly.
-
--   Coins and power-ups can be collected and applied.
-
--   The score is calculated and displayed correctly.
-
--   The revive system follows the defined rules.
-
--   XP, levels, missions, and achievements update correctly.
-
--   Leaderboard data is displayed correctly when enabled.
-
--   The AI difficulty feature changes difficulty according to the
-    defined rules.
-
--   Settings are saved and applied correctly.
-
--   The application meets the defined functional and non-functional
-    requirements for the selected platform.
+# Software Requirements Specification (SRS)
+## Advanced Endless Runner Game
+**Standard:** IEEE Std 830-1998 / ISO/IEC/IEEE 29148:2018  
+**Document Version:** 2.0 (Engineering Master Edition)  
+**Status:** Approved & Baselined  
+**Author:** Lead Software Architect & Systems Engineer  
+**Date:** 2026-08-27  
+
+---
+
+## Executive Summary & Document Overview
+
+This document provides the complete Software Requirements Specification (SRS) for the **Advanced Endless Runner Game**. It defines the functional, non-functional, mathematical, architectural, and data requirements for developing a cross-platform, high-performance endless runner game featuring dynamic AI difficulty adjustment, rich economy and progression systems, modular world rendering, and robust online services.
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+The purpose of this document is to specify all functional and non-functional requirements for the *Advanced Endless Runner Game*. This specification serves as the contract between game designers, software engineers, QA teams, audio/visual artists, and backend service developers.
+
+### 1.2 Scope
+The product is a 3D/2.5D Endless Runner Game with the following core feature set:
+- **Core Loop:** Continuous high-speed running, 3-lane navigation, jump/slide mechanics, real-time procedural obstacle generation, collision physics, and coin/power-up collection.
+- **Progression & Economy:** Multi-tier player profiles, XP leveling, dual-currency system (Coins/Gems), daily/weekly challenge missions, achievements, and unlockable character/environment skins.
+- **Dynamic Systems:** AI-driven Dynamic Difficulty Adjustment (DDA), exponential speed scaling, and balanced revive/extra-chance mechanisms with anti-exploit limits.
+- **Online Infrastructure:** Secure local-first persistence, cloud save synchronization, global and regional asynchronous leaderboards, anti-cheat validation, and telemetry.
+- **Customization & Accessibility:** Extensive audio/visual settings, configurable control schemes (touch, keyboard, gamepad), colorblind support, and multilingual localization.
+
+### 1.3 Definitions, Acronyms, and Abbreviations
+| Term | Meaning |
+| :--- | :--- |
+| **SRS** | Software Requirements Specification (IEEE 830 standard) |
+| **DDA** | Dynamic Difficulty Adjustment (AI system modulating obstacle patterns and speeds) |
+| **GDD** | Game Design Document |
+| **TDD** | Technical Design Document |
+| **AABB** | Axis-Aligned Bounding Box (collision detection geometry) |
+| **HUD** | Heads-Up Display (on-screen gameplay indicators) |
+| **FPS** | Frames Per Second |
+| **HMAC** | Hash-Based Message Authentication Code (anti-tamper payload verification) |
+| **FR / NFR** | Functional Requirement / Non-Functional Requirement |
+| **RNG** | Random Number Generator (seeded procedural generation) |
+| **Soft Currency** | In-game earned currency (Coins) |
+| **Hard Currency** | Premium/rare in-game currency (Gems / Tokens) |
+| **PI** | Performance Index (AI metric determining player skill level) |
+
+### 1.4 References
+- IEEE Std 830-1998: IEEE Recommended Practice for Software Requirements Specifications.
+- ISO/IEC/IEEE 29148:2018 Systems and software engineering — Life cycle processes — Requirements engineering.
+- Game Physics and Real-Time Collision Detection Specifications.
+- W3C Web Content Accessibility Guidelines (WCAG) 2.1 & Game Accessibility Guidelines (GAG).
+
+---
+
+## 2. Overall Description
+
+### 2.1 Product Perspective & Context
+The Advanced Endless Runner Game operates as an autonomous client application capable of seamless offline play, supplemented by cloud services for leaderboards, cloud saves, and live telemetry.
+
+```mermaid
+graph TD
+    Client[Endless Runner Game Client] --> Engine[Game Core & Physics Engine]
+    Client --> DDA[AI Dynamic Difficulty Engine]
+    Client --> Storage[(Encrypted Local Storage)]
+    Client --> Sync[Cloud Sync & Anti-Cheat Manager]
+    Sync --> Backend[Backend Game API Gateway]
+    Backend --> AuthDB[(Player Auth & Profiles)]
+    Backend --> LB[(Redis Global Leaderboard)]
+    Backend --> Telemetry[(Analytics & Crash Engine)]
+```
+
+### 2.2 Product Functions Overview
+1. **Player Lifecycle Management:** Guest login, account authentication, cloud sync, profile customization.
+2. **Kinematic Gameplay & Physics:** 3-lane position interpolation, jump parabolic arc, slide crouching box, collision resolution.
+3. **Procedural World Generation:** Object-pooled modular track segments, deterministic seeded hazard placement, biome transitions.
+4. **Economy & Rewards:** Dual currency wallet, store transactions, gacha/reward boxes, daily streak bonuses.
+5. **AI Difficulty Orchestration:** Live telemetry evaluation, hazard frequency tuning, speed curve modulation.
+6. **Missions & Achievements:** Milestone tracking, event-driven reward triggers, tiered achievements.
+7. **Social & Competitive:** Global, country, and friends leaderboards with anti-cheat run verification.
+
+### 2.3 User Classes and Characteristics
+- **Casual Players:** Require intuitive tutorials, forgiving early DDA curves, and immediate visual rewards.
+- **Hardcore/Competitive Players:** Demand frame-accurate input response, strict collision hitboxes, deep skill progression, and uncheated leaderboards.
+- **LiveOps Administrators:** Require administrative capabilities to push seasonal events, configure drop rates, and ban fraudulent leaderboard entries.
+
+### 2.4 Operating Environment & Target Platforms
+- **Web / Desktop:** Modern HTML5/WebGL (Chrome 90+, Firefox 88+, Safari 14+, Edge), Windows 10/11, macOS.
+- **Mobile (Future Expansion):** Android 9.0+, iOS 14.0+.
+- **Minimum Target Hardware:** Dual-core CPU @ 2.0GHz, 2GB RAM, WebGL 2.0 / OpenGL ES 3.0 compatible GPU.
+- **Recommended Hardware:** Quad-core CPU @ 2.5GHz+, 4GB+ RAM, Dedicated GPU, 60+ FPS at 1080p.
+
+### 2.5 Design and Implementation Constraints
+- Client must maintain 60 FPS on standard benchmark hardware with zero garbage-collection stutter (zero allocations during active game loop).
+- Maximum initial asset payload must remain under 35 MB with progressive background streaming for additional worlds.
+- Game must be 100% playable offline with queued sync upon network reconnection.
+
+---
+
+## 3. System Features & Functional Requirements
+
+```mermaid
+mindmap
+  root((Endless Runner System))
+    Gameplay Engine
+      Kinematic Controls
+      3-Lane Tracking
+      Procedural Generation
+      Collision System
+    AI & Balancing
+      DDA Engine
+      Speed Scaling
+      Hazard Density
+    Economy & Progression
+      Dual Currency
+      XP & Leveling
+      Missions & Milestones
+      Cosmetic Unlocks
+    State & Persistence
+      Encrypted Local Save
+      Cloud Sync
+      Crash Recovery
+    UI & UX
+      14 Dedicated Screens
+      HUD & Overlays
+      Audio & VFX
+```
+
+### 3.1 Core Movement & Physics Engine
+- **FR-01: Lane-Based Lateral Movement**
+  - The system shall divide the track into three discrete lanes: Left (-1), Center (0), Right (+1).
+  - Transition between lanes shall use smooth cubic-bezier or hermite interpolation over 150 milliseconds.
+  - Lateral collision boxes must move synchronously with the interpolation.
+- **FR-02: Jump Kinematics**
+  - The system shall implement vertical jump mechanics with initial velocity $v_y = 12.5\text{ m/s}$ and gravity $g = -28.0\text{ m/s}^2$, yielding a 0.89-second parabolic trajectory.
+  - The player hitbox must adjust vertically during jump to clear low hurdles.
+- **FR-03: Slide / Duck Kinematics**
+  - The system shall reduce player vertical bounding height by 60% for a fixed duration of 800 milliseconds upon slide trigger.
+  - Slide action shall immediately cancel any airborne jump state and force rapid descent (fast-drop).
+
+### 3.2 Procedural Level & Hazard Generation
+- **FR-04: Object-Pooled Segment Spawning**
+  - The system shall maintain an object pool of pre-allocated track chunks (minimum 10 active chunks) and recycle them seamlessly.
+  - Track generation must be deterministic based on a runtime session seed.
+- **FR-05: Dynamic Obstacle Types & Patterns**
+  - The system shall spawn 5 distinct obstacle classes:
+    1. *Low Hurdles:* Require jump.
+    2. *High Barriers:* Require slide.
+    3. *Full-Lane Blockades:* Require lane switch.
+    4. *Moving Hazards (Trains/Vehicles):* Advance toward player at relative speed.
+    5. *Overhead Swinging/Floating Traps:* Require timed evasion.
+- **FR-06: Solvability Guarantee Algorithm**
+  - The level generator must enforce a mathematical constraint: At least one valid collision-free path must exist across all 3 lanes for every 1.5-second time horizon.
+
+### 3.3 Dynamic Difficulty Adjustment (DDA) AI
+- **FR-07: Performance Index (PI) Calculation**
+  - The system shall compute a real-time Performance Index ($PI \in [0.0, 1.0]$) sampled every 5 seconds:
+    $$PI = 0.40 \cdot S_{\text{norm}} + 0.35 \cdot M_{\text{rate}} + 0.25 \cdot C_{\text{density}} - 0.50 \cdot H_{\text{penalty}}$$
+    Where $S_{\text{norm}}$ is normalized survival time, $M_{\text{rate}}$ is near-miss evasion rate, $C_{\text{density}}$ is coin capture ratio, and $H_{\text{penalty}}$ is stumble/hit frequency.
+- **FR-08: Adaptive Hazard & Speed Modulation**
+  - When $PI > 0.75$, the system shall increase obstacle spawn density by up to +25% and reduce reaction window by up to -15%.
+  - When $PI < 0.35$, the system shall inject power-ups, reduce cluster complexity, and provide visual hazard warnings.
+
+### 3.4 Economy, Upgrades & Revive Rules
+- **FR-09: Dual-Currency System**
+  - *Coins (Soft):* Earned in runs (1 coin per pickup, modified by multipliers). Used for character upgrades, consumable boosts, and standard cosmetics.
+  - *Gems (Hard):* Earned via level milestones, achievements, or daily missions. Used for revives, exclusive skins, and instant mission skips.
+- **FR-10: Regulated Revive Mechanism (Anti-Exploit)**
+  - Players may revive a maximum of 3 times per run.
+  - Revive cost scales exponentially: Run 1 = 1 Gem or 500 Coins; Run 2 = 2 Gems or 1,500 Coins; Run 3 = 4 Gems or 4,000 Coins.
+  - Revived player receives 2.5 seconds of invulnerability (ghost mode) and clears all obstacles within a 30-meter radius.
+
+### 3.5 Power-Up System
+- **FR-11: Power-Up Attributes & Upgrade Levels**
+  | Power-Up | Base Effect | Base Duration | Max Upgrade (Lvl 5) |
+  | :--- | :--- | :--- | :--- |
+  | **Energy Shield** | Absorbs 1 fatal collision | Until hit / 15s | Absorbs 2 hits + 25s duration |
+  | **Coin Magnet** | Attracts coins within 12m radius | 10.0 seconds | 25m radius + 22.0 seconds |
+  | **Score Multiplier**| Multiplies score accumulation by 2x | 12.0 seconds | Multiplies by 5x + 25.0 seconds |
+  | **Hyper Boost** | Invincible supersonic flight + auto-collect | 6.0 seconds | 12.0 seconds + auto coin storm |
+  | **Time Dilation** | Slows world speed by 40% while score ticks normal | 8.0 seconds | 16.0 seconds |
+
+### 3.6 Scoring, XP & Progression Formulas
+- **FR-12: Score Computation Formula**
+  $$\text{Score} = \Big( \text{Distance (m)} \times 1.0 + \text{Coins Collected} \times 10 + \text{Near-Miss Bonuses} \times 50 \Big) \times \text{Active Multiplier}$$
+- **FR-13: XP & Level Scaling Formula**
+  $$\text{XP}_{\text{required}}(L) = 150 \cdot L^{1.65} + 250$$
+  Leveling up awards coins, gems, and unlocks new environments and characters.
+
+### 3.7 Social, Leaderboards & Anti-Cheat
+- **FR-14: Run Validation Token & Anti-Cheat**
+  - The client must generate a cryptographic validation payload for every completed run:
+    $$\text{Payload} = \text{HMAC-SHA256}\Big(\text{SessionSeed} + \text{Score} + \text{Distance} + \text{CoinCount} + \text{Timestamp}, \text{SecretKey}\Big)$$
+  - Server/Engine verifies that the score does not exceed theoretical physical maximums given distance and speed parameters.
+
+---
+
+## 4. Non-Functional Requirements (NFR)
+
+### 4.1 Performance & Frame Budget (NFR-01)
+- **Frame Rate:** Target 60 FPS (16.67ms frame time budget) with no frame drops exceeding 2 consecutive frames (< 33.3ms).
+- **Physics Budget:** Kinematics, lane interpolation, and collision detection must execute within $\le 3.5\text{ms}$ per frame.
+- **Render Budget:** WebGL draw calls $\le 50$ per frame; triangle count $\le 60,000$ per scene.
+- **Memory Footprint:** Heap memory allocation $\le 120\text{ MB}$; runtime garbage collection pauses $\le 5\text{ms}$.
+
+### 4.2 Security & Data Integrity (NFR-02)
+- **Local Save Encryption:** Player save files stored in local storage must be encrypted using AES-CBC with a hardware/session-derived key.
+- **Memory Tamper Protection:** In-memory currency and score values must use XOR masking or obfuscated primitives to prevent memory scanning tools (e.g., CheatEngine).
+
+### 4.3 Reliability, Fault Tolerance & Offline Mode (NFR-03)
+- **100% Offline Capability:** All core features (running, progression, missions, local leaderboards) must operate without an active internet connection.
+- **Dirty-State Sync Queue:** Any earned rewards or high scores achieved while offline must be stored in a persistent synchronization queue and committed immediately upon network restoration.
+- **Crash Recovery:** If the application terminates abruptly mid-run, earned coins and completed mission steps must be preserved up to the last 10-second checkpoint.
+
+### 4.4 Usability & Accessibility (NFR-04)
+- **WCAG / GAG Compliance:** High contrast text (minimum 4.5:1 contrast ratio), colorblind filters (Protanopia, Deuteranopia, Tritanopia), scalable UI HUD, and screen-shake disable toggles.
+- **Multi-Input Mapping:** Seamless auto-detection and runtime switching between Touch gestures, Keyboard (WASD/Arrows/Space), and Gamepad (XInput/DirectInput).
+
+### 4.5 Maintainability & Modularity (NFR-05)
+- **Decoupled Architecture:** Core engine, audio subsystem, input managers, UI views, and AI DDA must be decoupled using Event-Driven / Observer patterns.
+- **Data-Driven Content:** All obstacle types, characters, environments, and missions must be defined via external JSON schemas without requiring code re-compilation.
+
+---
+
+## 5. Comprehensive Requirements Traceability Matrix (RTM)
+
+| Req ID | Feature Category | Module Owner | Verification Method | Target Milestone |
+| :--- | :--- | :--- | :--- | :--- |
+| **FR-01** | Lane Kinematics | Physics Engine | Automated Unit & Integration Tests | Alpha v0.1 |
+| **FR-02** | Jump Dynamics | Physics Engine | Frame-step Kinematic Test | Alpha v0.1 |
+| **FR-03** | Slide Hitbox | Physics Engine | Hitbox Dimension Assertion Test | Alpha v0.1 |
+| **FR-04** | Procedural Chunking | Level Generator | Soak Test (100,000 meters) | Alpha v0.2 |
+| **FR-05** | Obstacle Types | Level Generator | Visual & Collision Test | Alpha v0.2 |
+| **FR-06** | Path Solvability | Level Generator | Solver Bot Automated Simulation | Alpha v0.3 |
+| **FR-07** | DDA Performance Index | AI Engine | Metric Logging & Analysis | Beta v0.5 |
+| **FR-08** | Adaptive Difficulty | AI Engine | DDA Curve Regression Tests | Beta v0.5 |
+| **FR-09** | Dual Currency | Economy System | Ledger Invariant Balance Test | Alpha v0.3 |
+| **FR-10** | Revive Anti-Exploit | Gameplay Loop | Boundary & Exploit Test | Beta v0.6 |
+| **FR-11** | Power-Up Upgrades | Progression System | Parameterized Test Matrix | Beta v0.6 |
+| **FR-12** | Score Formula | Scoring Engine | Mathematical Verification Test | Alpha v0.1 |
+| **FR-13** | XP Progression | Progression System | Curve Fitting Test Suite | Alpha v0.3 |
+| **FR-14** | HMAC Run Validation | Security & Network | Tamper & Spoofing Test Suite | Release v1.0 |
+| **NFR-01** | 60 FPS Performance | Core Engine | Profiler Benchmark Suite | All Milestones |
+| **NFR-02** | Encrypted Save | Storage Engine | Decryption & Tamper Test | Beta v0.7 |
+| **NFR-03** | Offline Sync Queue | Network Engine | Disconnect/Reconnect Simulation | Beta v0.8 |
+
+---
+
+## 6. Complete Verification & Acceptance Criteria
+
+1. **Deterministic Kinematics:** Player character accurately switches lanes in exactly 150ms, clears standard hurdles on jump, and clears high barriers on slide with zero collision false-positives.
+2. **Infinite Generation Stability:** Game runs continuously for over 2 hours (>150,000m virtual distance) without memory leaks, heap degradation, or object-pool exhaustion.
+3. **AI DDA Responsiveness:** DDA accurately calculates PI and modulates hazard frequency within 5 seconds of detecting player skill changes.
+4. **Economy Invariance:** Currency ledger mathematically balances across all earn/spend operations with zero duplicate payouts or negative balances.
+5. **Security Validation:** Tampered score payloads and altered local storage files are immediately detected and rejected with appropriate error recovery.
+6. **Cross-Platform Input:** All 14 UI screens and active gameplay respond seamlessly to touch, keyboard, and controller inputs with $\le 1$ frame input latency.
+
+---
+*End of IEEE SRS Document. Refer to companion architecture, game design, data model, UI/UX, API, and QA specifications for lower-level subsystem specifications.*

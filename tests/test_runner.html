@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cyber Runner — Master Architecture (Phase 1 & 2) Test Runner</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    body {
+      overflow-y: auto !important;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      background: radial-gradient(circle at center, #0f172a 0%, #050811 100%);
+    }
+
+    .test-dashboard {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .test-card {
+      background: rgba(13, 20, 36, 0.85);
+      border: 1px solid var(--glass-border-subtle);
+      border-radius: var(--border-radius-md);
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .test-card.passed {
+      border-left: 5px solid var(--neon-emerald);
+    }
+
+    .test-card.failed {
+      border-left: 5px solid var(--neon-magenta);
+      background: rgba(247, 37, 133, 0.1);
+    }
+
+    .badge-epic {
+      background: rgba(0, 242, 254, 0.15);
+      color: var(--neon-cyan);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-right: 12px;
+    }
+
+    .badge-pass {
+      color: var(--neon-emerald);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .badge-fail {
+      color: var(--neon-magenta);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="test-dashboard">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <div>
+        <h1 class="game-logo-title" style="font-size: 32px; margin: 0;">QA MASTER ARCHITECTURE TEST SUITE</h1>
+        <p style="color: var(--text-secondary); font-family: var(--font-heading);">
+          Executing Phase 1 (Kinematics, DDA, Physics) & Phase 2 (Anti-Cheat, Ghost Replays, Gacha Loot, Weathers)
+        </p>
+      </div>
+      <a href="../index.html" class="btn btn-glass">🎮 BACK TO GAME</a>
+    </div>
+
+    <!-- Summary KPI Cards -->
+    <div class="summary-metrics">
+      <div class="glass-panel" style="padding: 16px; text-align: center;">
+        <div class="stat-label">TOTAL TESTS</div>
+        <div class="stat-value" id="kpi-total" style="color: #fff;">0</div>
+      </div>
+      <div class="glass-panel" style="padding: 16px; text-align: center;">
+        <div class="stat-label">PASSED</div>
+        <div class="stat-value" id="kpi-passed" style="color: var(--neon-emerald);">0</div>
+      </div>
+      <div class="glass-panel" style="padding: 16px; text-align: center;">
+        <div class="stat-label">FAILED</div>
+        <div class="stat-value" id="kpi-failed" style="color: var(--neon-magenta);">0</div>
+      </div>
+      <div class="glass-panel" style="padding: 16px; text-align: center;">
+        <div class="stat-label">TIME ELAPSED</div>
+        <div class="stat-value" id="kpi-time" style="color: var(--neon-gold);">0ms</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-container" style="margin-bottom: 24px;">
+      <div class="progress-bar-fill" id="test-progress-bar" style="width: 0%;"></div>
+    </div>
+
+    <!-- Test Results Feed -->
+    <div id="test-results-feed"></div>
+  </div>
+
+  <script type="module">
+    import { TestFramework, registerAllEpicTests } from './unit_tests.js';
+    import { registerPhase2Tests } from './phase2_tests.js';
+
+    const runner = new TestFramework();
+    registerAllEpicTests(runner);
+    registerPhase2Tests(runner);
+
+    const feed = document.getElementById('test-results-feed');
+    const kpiTotal = document.getElementById('kpi-total');
+    const kpiPassed = document.getElementById('kpi-passed');
+    const kpiFailed = document.getElementById('kpi-failed');
+    const kpiTime = document.getElementById('kpi-time');
+    const pBar = document.getElementById('test-progress-bar');
+
+    const startTime = performance.now();
+
+    runner.runAll((result, current, total) => {
+      const pct = (current / total) * 100;
+      pBar.style.width = pct + '%';
+      kpiTotal.innerText = total;
+
+      const card = document.createElement('div');
+      card.className = `test-card ${result.status.toLowerCase()}`;
+      card.innerHTML = `
+        <div style="display: flex; align-items: center;">
+          <span class="badge-epic">${result.epicId}</span>
+          <div>
+            <div style="font-weight: 600; font-size: 15px;">${result.testName}</div>
+            ${result.error ? `<div style="color: var(--neon-magenta); font-size: 12px; margin-top: 4px;">${result.error}</div>` : ''}
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <span style="color: var(--text-muted); font-size: 12px;">${result.duration}</span>
+          <span class="${result.status === 'PASSED' ? 'badge-pass' : 'badge-fail'}">
+            ${result.status === 'PASSED' ? 'PASS ✓' : 'FAIL ✗'}
+          </span>
+        </div>
+      `;
+      feed.appendChild(card);
+    }).then((summary) => {
+      kpiPassed.innerText = summary.passed;
+      kpiFailed.innerText = summary.failed;
+      kpiTime.innerText = (performance.now() - startTime).toFixed(1) + 'ms';
+      if (summary.failed === 0) {
+        pBar.style.background = 'var(--neon-emerald)';
+      }
+    });
+  </script>
+</body>
+</html>
