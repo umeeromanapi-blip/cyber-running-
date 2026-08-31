@@ -1,6 +1,7 @@
 /**
- * ADVANCED ENDLESS RUNNER — COLLISION & NEAR-MISS DETECTOR
- * Evaluates spatial bounds, fatal collisions, coin pickups, and acrobatic near-misses.
+ * ADVANCED ENDLESS RUNNER — COLLISION & NEAR-MISS DETECTOR (PHASE 4 UPGRADE)
+ * Evaluates spatial 3D bounds, obstacle evasions (jump/slide), airborne coin pickups,
+ * star items, and magnet range collection.
  */
 
 import { EventBus, GameEvents } from '../core/EventBus.js';
@@ -17,12 +18,12 @@ export class CollisionDetector {
       const h = levelGen.hazards[i];
 
       if (h.z <= this.collisionWindowMax && h.z >= this.collisionWindowMin) {
-        if (h.lane === player.currentLane && !h.passed) {
+        if (Math.abs(h.lane - player.currentLane) < 0.55 && !h.passed) {
           let evaded = false;
 
-          if (h.type === 'hurdle' && player.isJumping && player.y > 40) {
+          if (h.type === 'hurdle' && player.isJumping && player.y > 35) {
             evaded = true;
-          } else if (h.type === 'laser' && player.isSliding) {
+          } else if ((h.type === 'laser' || h.type === 'drone_mine') && player.isSliding) {
             evaded = true;
           }
 
@@ -46,13 +47,32 @@ export class CollisionDetector {
     for (let i = 0; i < levelGen.coins.length; i++) {
       const c = levelGen.coins[i];
 
-      if (c.z <= 70 && c.z >= -30 && Math.abs(c.lane - player.currentLane) < 0.5 && !c.collected) {
-        c.collected = true;
+      if (c.z <= 70 && c.z >= -35 && !c.collected) {
+        const lateralDist = Math.abs(c.lane - player.currentLane);
+        const continuousDist = Math.abs(c.lane - (player.x / (player.laneWidth || 140)));
+        const closeEnough = lateralDist < 0.65 || continuousDist < 0.58;
 
-        if (c.isPowerUp) {
-          player.applyPowerUp(c.powerUpType, 14);
-        } else {
-          EventBus.emit(GameEvents.COIN_COLLECTED, { amount: 1 });
+        if (closeEnough) {
+          // Height evaluation (Ground vs Airborne Jump Coins)
+          const coinHeight = c.y || 0;
+          let heightMatches = true;
+
+          if (coinHeight > 30) {
+            // Requires jump or magnet active
+            heightMatches = (player.isJumping && player.y >= coinHeight - 45) || player.activePowerUp === 'magnet';
+          }
+
+          if (heightMatches) {
+            c.collected = true;
+
+            if (c.isPowerUp) {
+              player.applyPowerUp(c.powerUpType, 14);
+            } else if (c.isStar) {
+              EventBus.emit(GameEvents.COIN_COLLECTED, { amount: 5, isStar: true });
+            } else {
+              EventBus.emit(GameEvents.COIN_COLLECTED, { amount: 1 });
+            }
+          }
         }
       }
     }

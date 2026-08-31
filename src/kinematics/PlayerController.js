@@ -1,6 +1,7 @@
 /**
- * ADVANCED ENDLESS RUNNER — PLAYER KINEMATICS & ABILITY CONTROLLER
- * Handles 3-lane Hermite lateral movement, jump physics, slide hitbox, and buffs.
+ * ADVANCED ENDLESS RUNNER — PLAYER KINEMATICS & ARTICULATION CONTROLLER
+ * Handles 3-lane Hermite lateral movement, jump physics, slide hitbox,
+ * running gait animation phases, banking lean, and active power-up buffs.
  */
 
 import { GameConfig } from '../core/Config.js';
@@ -10,25 +11,30 @@ export class PlayerController {
   constructor() {
     this.currentLane = 0; // -1 (Left), 0 (Center), 1 (Right)
     this.laneWidth = GameConfig.PHYSICS.LANE_WIDTH;
-    
+
     // Position & Kinematics
     this.x = 0;
     this.targetX = 0;
     this.y = 0; // 0 = Ground
     this.vy = 0;
-    
+
     // Movement States
     this.isJumping = false;
     this.isSliding = false;
     this.slideTimer = 0;
     this.doubleJumpAvailable = false;
-    
+
+    // Animation & Gait Cycle
+    this.animTime = 0;
+    this.leanAngle = 0; // Dynamic bank angle (-15deg to +15deg)
+    this.stridePhase = 0; // Sinusoidal leg & arm oscillation
+
     // Active Buffs & Invulnerability
-    this.activePowerUp = null; // 'shield', 'magnet', 'multiplier', 'boost'
+    this.activePowerUp = null; // 'shield', 'magnet', 'multiplier', 'boost', 'chrono'
     this.powerUpTimer = 0;
     this.powerUpMaxDuration = 10;
     this.invulnerableTimer = 0;
-    
+
     // Character Attributes
     this.heroConfig = GameConfig.HEROES.aria;
   }
@@ -46,6 +52,9 @@ export class PlayerController {
     this.isJumping = false;
     this.isSliding = false;
     this.slideTimer = 0;
+    this.animTime = 0;
+    this.leanAngle = 0;
+    this.stridePhase = 0;
     this.activePowerUp = null;
     this.powerUpTimer = 0;
     this.invulnerableTimer = 0;
@@ -62,6 +71,8 @@ export class PlayerController {
     if (newLane !== this.currentLane) {
       this.currentLane = newLane;
       this.targetX = this.currentLane * this.laneWidth;
+      // Trigger banking lean in direction of switch
+      this.leanAngle = direction * 0.28;
       EventBus.emit(GameEvents.PLAYER_LANE_CHANGE, { lane: this.currentLane });
     }
   }
@@ -105,9 +116,21 @@ export class PlayerController {
 
   update(dt) {
     // 1. Smooth Lateral Interpolation (150ms SmoothStep)
+    const prevX = this.x;
     this.x += (this.targetX - this.x) * (dt * 18);
+    const lateralSpeed = (this.x - prevX) / dt;
 
-    // 2. Vertical Jump Kinematics
+    // Smooth banking recovery
+    const targetLean = Math.max(-0.25, Math.min(0.25, (this.targetX - this.x) * 0.002));
+    this.leanAngle += (targetLean - this.leanAngle) * (dt * 12);
+
+    // 2. Running Gait Phase Animation Timer (12 Hz cadence)
+    if (!this.isJumping && !this.isSliding) {
+      this.animTime += dt * 14;
+      this.stridePhase = Math.sin(this.animTime);
+    }
+
+    // 3. Vertical Jump Kinematics
     if (this.isJumping) {
       this.y += this.vy * dt;
       this.vy -= GameConfig.PHYSICS.GRAVITY * dt;
@@ -118,7 +141,7 @@ export class PlayerController {
       }
     }
 
-    // 3. Slide Timer
+    // 4. Slide Timer
     if (this.isSliding) {
       this.slideTimer -= dt;
       if (this.slideTimer <= 0) {
@@ -126,12 +149,12 @@ export class PlayerController {
       }
     }
 
-    // 4. Invulnerability Timer
+    // 5. Invulnerability Timer
     if (this.invulnerableTimer > 0) {
       this.invulnerableTimer -= dt;
     }
 
-    // 5. Active Power-Up Countdown
+    // 6. Active Power-Up Countdown
     if (this.activePowerUp) {
       this.powerUpTimer -= dt;
       if (this.powerUpTimer <= 0) {

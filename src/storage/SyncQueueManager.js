@@ -7,8 +7,9 @@ import { EventBus, GameEvents } from '../core/EventBus.js';
 
 export class SyncQueueManager {
   constructor(saveData) {
-    this.saveData = saveData;
-    if (!this.saveData.syncQueue) {
+    this.saveData = saveData || {};
+
+    if (!Array.isArray(this.saveData.syncQueue)) {
       this.saveData.syncQueue = [];
     }
     this.isOnline = typeof navigator !== 'undefined' && navigator.onLine !== undefined ? navigator.onLine : true;
@@ -30,7 +31,7 @@ export class SyncQueueManager {
    * Fast UUIDv4 generator for offline transaction idempotency keys
    */
   static generateUUID() {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
       const r = Math.random() * 16 | 0;
       const v = c === 'x' ? r : (r & 0x3 | 0x8);
       return v.toString(16);

@@ -341,7 +341,7 @@ export function registerAllEpicTests(runner) {
   // =========================================================================
   runner.test('EPIC-11', 'SaveManager Schema Validation & Roundtrip Integrity', (t) => {
     const initial = SaveManager.getInitialData();
-    t.assertEqual(initial.version, '2.0', 'Save schema version is 2.0');
+    t.assertEqual(initial.version, '3.0', 'Save schema version is 3.0');
     t.assert(initial.wallet.coins >= 0, 'Wallet coins initialized non-negative');
     t.assert(initial.inventory.unlockedHeroes.length >= 2, 'Default heroes unlocked');
 

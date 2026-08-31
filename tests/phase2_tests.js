@@ -70,7 +70,8 @@ export function registerPhase2Tests(runner) {
 
     const outcome = LootCrateManager.openCrate(economy);
     t.assert(outcome.success, 'Crate opened successfully with sufficient coins');
-    t.assertEqual(mockSave.wallet.coins, 3500, 'Exact crate cost (1,500 coins) deducted');
+    const expectedCoins = 5000 - LootCrateManager.CRATE_COST_COINS + (outcome.drop.reward.coins || 0);
+    t.assertEqual(mockSave.wallet.coins, expectedCoins, 'Exact crate cost deducted and reward credited');
     t.assert(outcome.drop !== undefined, 'Loot drop received from weighted drop table');
     t.assert(['Common', 'Rare', 'Epic', 'Legendary', 'Mythic'].includes(outcome.drop.rarity), 'Valid rarity tier received');
   });

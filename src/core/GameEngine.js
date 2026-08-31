@@ -52,15 +52,21 @@ export class GameEngine {
   }
 
   bindInternalEvents() {
-    EventBus.on(GameEvents.COIN_COLLECTED, () => {
-      this.coinsThisRun += 1;
-      this.score += GameConfig.ECONOMY.COIN_SCORE_VALUE * this.activeMultiplier;
-      this.particles.burst(
-        this.renderer.width / 2 + this.player.x,
-        this.renderer.height * 0.78 - this.player.y,
-        '#ffd166',
-        8
-      );
+    EventBus.on(GameEvents.COIN_COLLECTED, (data) => {
+      const isStar = data && data.isStar;
+      const amount = (data && data.amount) ? data.amount : 1;
+      this.coinsThisRun += amount;
+      const pointValue = isStar ? 500 : GameConfig.ECONOMY.COIN_SCORE_VALUE * amount;
+      this.score += pointValue * this.activeMultiplier;
+
+      const pX = this.renderer.width / 2 + this.player.x;
+      const pY = this.renderer.height * 0.78 - this.player.y;
+      if (isStar) {
+        this.particles.burst(pX, pY, '#f72585', 18);
+        this.particles.burst(pX, pY, '#ffd166', 14);
+      } else {
+        this.particles.burst(pX, pY, '#ffd166', 8);
+      }
     });
 
     EventBus.on(GameEvents.NEAR_MISS, () => {

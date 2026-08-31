@@ -4,31 +4,31 @@
  * Modular root entry point — all engine, anti-cheat, network, meta, LiveOps, 1v1 PvP duels, identity, and replay systems.
  */
 
-import { GameConfig }          from './core/Config.js';
+import { GameConfig } from './core/Config.js';
 import { EventBus, GameEvents } from './core/EventBus.js';
-import { GameEngine }           from './core/GameEngine.js';
-import { AudioEngine }          from './audio/AudioEngine.js';
-import { InputManager }         from './input/InputManager.js';
-import { HUDView }              from './ui/HUDView.js';
-import { ScreenManager }        from './ui/ScreenManager.js';
-import { BattlePassView }       from './ui/BattlePassView.js';
-import { TournamentView }       from './ui/TournamentView.js';
-import { AchievementsView }     from './ui/AchievementsView.js';
-import { DuelView }             from './ui/DuelView.js';
-import { ProfileView }          from './ui/ProfileView.js';
-import { ReplayView }           from './ui/ReplayView.js';
-import { EconomyManager }       from './meta/EconomyManager.js';
-import { ProgressionManager }   from './meta/ProgressionManager.js';
-import { MissionManager }       from './meta/MissionManager.js';
-import { LootCrateManager }     from './meta/LootCrateManager.js';
-import { BattlePassManager }    from './meta/BattlePassManager.js';
-import { TournamentManager }    from './meta/TournamentManager.js';
-import { DailyRewardManager }   from './meta/DailyRewardManager.js';
-import { AchievementManager }   from './meta/AchievementManager.js';
-import { ProfileManager }       from './meta/ProfileManager.js';
+import { GameEngine } from './core/GameEngine.js';
+import { AudioEngine } from './audio/AudioEngine.js';
+import { InputManager } from './input/InputManager.js';
+import { HUDView } from './ui/HUDView.js';
+import { ScreenManager } from './ui/ScreenManager.js';
+import { BattlePassView } from './ui/BattlePassView.js';
+import { TournamentView } from './ui/TournamentView.js';
+import { AchievementsView } from './ui/AchievementsView.js';
+import { DuelView } from './ui/DuelView.js';
+import { ProfileView } from './ui/ProfileView.js';
+import { ReplayView } from './ui/ReplayView.js';
+import { EconomyManager } from './meta/EconomyManager.js';
+import { ProgressionManager } from './meta/ProgressionManager.js';
+import { MissionManager } from './meta/MissionManager.js';
+import { LootCrateManager } from './meta/LootCrateManager.js';
+import { BattlePassManager } from './meta/BattlePassManager.js';
+import { TournamentManager } from './meta/TournamentManager.js';
+import { DailyRewardManager } from './meta/DailyRewardManager.js';
+import { AchievementManager } from './meta/AchievementManager.js';
+import { ProfileManager } from './meta/ProfileManager.js';
 import { MultiplayerSocketHub } from './network/MultiplayerSocketHub.js';
-import { NetworkClient }        from './network/NetworkClient.js';
-import { SaveManager }          from './storage/SaveManager.js';
+import { NetworkClient } from './network/NetworkClient.js';
+import { SaveManager } from './storage/SaveManager.js';
 
 class Application {
   constructor() {
@@ -36,31 +36,31 @@ class Application {
     this.saveData = SaveManager.load();
 
     // ── Subsystems ──────────────────────────────────────────────────────────
-    this.audio       = new AudioEngine();
-    this.economy     = new EconomyManager(this.saveData);
+    this.audio = new AudioEngine();
+    this.economy = new EconomyManager(this.saveData);
     this.progression = new ProgressionManager(this.saveData);
-    this.missions    = new MissionManager(this.saveData);
-    this.network     = new NetworkClient();
+    this.missions = new MissionManager(this.saveData);
+    this.network = new NetworkClient();
 
     // ── EPIC 6 & 7 Managers ─────────────────────────────────────────────────
-    this.battlePass   = new BattlePassManager(this.saveData, this.economy);
-    this.tournament   = new TournamentManager(this.saveData);
-    this.dailyReward  = new DailyRewardManager(this.saveData, this.economy);
+    this.battlePass = new BattlePassManager(this.saveData, this.economy);
+    this.tournament = new TournamentManager(this.saveData);
+    this.dailyReward = new DailyRewardManager(this.saveData, this.economy);
     this.achievements = new AchievementManager(this.saveData, this.economy);
-    this.profile      = new ProfileManager(this.saveData);
-    this.socketHub    = new MultiplayerSocketHub();
+    this.profile = new ProfileManager(this.saveData);
+    this.socketHub = new MultiplayerSocketHub();
 
     // ── Game Engine & HUD ───────────────────────────────────────────────────
     const canvas = document.getElementById('gameCanvas');
-    this.engine  = new GameEngine(canvas);
-    this.hud     = new HUDView();
+    this.engine = new GameEngine(canvas);
+    this.hud = new HUDView();
 
     // ── Screen Manager (Base UI) ────────────────────────────────────────────
     this.screenManager = new ScreenManager(
       this.saveData,
       (mode) => this.launchGame(mode),
-      ()     => this.confirmRevive(),
-      ()     => this.restartGame(),
+      () => this.confirmRevive(),
+      () => this.restartGame(),
       this.economy
     );
 
@@ -68,9 +68,9 @@ class Application {
     this.battlePassView = new BattlePassView(
       this.battlePass,
       (tier, isPrem) => this.claimBattlePassTier(tier, isPrem),
-      ()             => this.upgradeBattlePass()
+      () => this.upgradeBattlePass()
     );
-    this.tournamentView   = new TournamentView(this.tournament);
+    this.tournamentView = new TournamentView(this.tournament);
     this.achievementsView = new AchievementsView(
       this.achievements,
       (id) => this.claimAchievement(id)
@@ -189,9 +189,9 @@ class Application {
   // ── Splash Screen ────────────────────────────────────────────────────────
   initSplash() {
     let progress = 0;
-    const bar    = document.getElementById('splash-progress-bar');
+    const bar = document.getElementById('splash-progress-bar');
     const status = document.getElementById('splash-status-text');
-    const msgs   = [
+    const msgs = [
       'INITIALIZING MODULAR ARCHITECTURE SUBSYSTEMS...',
       'CONNECTING MULTIPLAYER SOCKET MESH...',
       'SYNCING 1v1 DUEL & REPLAY THEATER...',
@@ -214,46 +214,42 @@ class Application {
 
   // ── Daily Reward Logic ───────────────────────────────────────────────────
   _checkDailyReward() {
-    const result = this.dailyReward.checkAndGrantDaily();
-    if (result.available) {
-      this._showDailyRewardModal(result);
+    const status = this.dailyReward.checkDailyStatus();
+    if (!status.claimedToday) {
+      const todayReward = DailyRewardManager.CALENDAR.find(r => r.day === status.currentDay) || { day: 1, icon: '🪙', label: '500 Coins' };
+      this._showDailyRewardModal({ day: status.currentDay, reward: todayReward });
     }
   }
 
   _showDailyRewardModal(result) {
     const grid = document.getElementById('daily-reward-days-grid');
     if (grid) {
-      const weekRewards = [
-        { day: 1, icon: '🪙', label: '1,000 Coins' },
-        { day: 2, icon: '💎', label: '5 Gems' },
-        { day: 3, icon: '🪙', label: '2,500 Coins' },
-        { day: 4, icon: '❤️', label: '1 Revive Token' },
-        { day: 5, icon: '📦', label: 'Loot Crate' },
-        { day: 6, icon: '💎', label: '15 Gems' },
-        { day: 7, icon: '🌟', label: '10,000 Coins' },
-      ];
-      const streak = this.saveData.dailyReward?.currentStreak || 1;
-      grid.innerHTML = weekRewards.map(r => `
-        <div class="daily-day-cell ${r.day === streak ? 'today' : ''} ${r.day < streak ? 'claimed' : ''}">
+      const calendar = DailyRewardManager.CALENDAR;
+      const currentDay = result.day || this.saveData.dailyStreak?.currentStreak || 1;
+      grid.innerHTML = calendar.map(r => `
+        <div class="daily-day-cell ${r.day === currentDay ? 'today' : ''} ${r.day < currentDay ? 'claimed' : ''}">
           <span class="daily-day-icon">${r.icon}</span>
           <span class="daily-day-num">DAY ${r.day}</span>
           <span style="font-size:8px;">${r.label}</span>
         </div>
       `).join('');
     }
-    const day    = document.getElementById('daily-reward-day');
-    const icon   = document.getElementById('daily-reward-icon');
+    const day = document.getElementById('daily-reward-day');
+    const icon = document.getElementById('daily-reward-icon');
     const amount = document.getElementById('daily-reward-amount');
-    if (day)    day.innerText    = result.day || 1;
-    if (icon)   icon.innerText   = result.reward?.icon  || '🪙';
-    if (amount) amount.innerText = result.reward?.label || '+1,000 Coins';
+    if (day) day.innerText = result.day || 1;
+    if (icon) icon.innerText = result.reward?.icon || '🪙';
+    if (amount) amount.innerText = result.reward?.label || '+500 Coins';
 
     this.screenManager.showScreen('screen-daily-reward');
   }
 
   _claimDailyReward() {
-    SaveManager.save(this.saveData);
-    this.screenManager.renderHeader();
+    const claimRes = this.dailyReward.claimDailyReward();
+    if (claimRes.success) {
+      SaveManager.save(this.saveData);
+      this.screenManager.renderHeader();
+    }
     this.screenManager.showScreen('screen-mainmenu');
   }
 
@@ -327,9 +323,9 @@ class Application {
     if (!this.engine.isPaused) {
       this.engine.pause();
       const pScore = document.getElementById('pause-score');
-      const pDist  = document.getElementById('pause-distance');
+      const pDist = document.getElementById('pause-distance');
       if (pScore) pScore.innerText = this.engine.score.toLocaleString();
-      if (pDist)  pDist.innerText  = Math.floor(this.engine.distance) + 'm';
+      if (pDist) pDist.innerText = Math.floor(this.engine.distance) + 'm';
       this.screenManager.showScreen('screen-pause');
     } else {
       this.engine.resume();
@@ -369,7 +365,7 @@ class Application {
     });
 
     // ── EPIC 6: LiveOps Processing ───────────────────────────────────────
-    const bpXP     = Math.floor(this.engine.distance / 10) + Math.floor(this.engine.score / 5000);
+    const bpXP = Math.floor(this.engine.distance / 10) + Math.floor(this.engine.score / 5000);
     const bpResult = this.battlePass.addBattlePassXP(bpXP);
     if (bpResult.tierUp) {
       EventBus.emit(GameEvents.DDA_ALERT, { message: `🎟️ BATTLE PASS: TIER ${bpResult.currentTier} UNLOCKED!` });
@@ -381,27 +377,27 @@ class Application {
     }
 
     const newAchs = this.achievements.processRunResult({
-      distance   : this.engine.distance,
-      score      : this.engine.score,
+      distance: this.engine.distance,
+      score: this.engine.score,
       coinsEarned: this.engine.coinsThisRun,
-      nearMisses : this.engine.nearMissCount || 0,
-      isNoDamage : (this.engine.hitsThisRun  || 0) === 0,
-      level      : this.saveData.progression.level
+      nearMisses: this.engine.nearMissCount || 0,
+      isNoDamage: (this.engine.hitsThisRun || 0) === 0,
+      level: this.saveData.progression.level
     });
     if (newAchs.length > 0) {
       setTimeout(() => this.achievementsView.showUnlockToast(newAchs[0]), 1000);
     }
 
-    this.missions.updateProgress?.('COINS',    this.engine.coinsThisRun);
+    this.missions.updateProgress?.('COINS', this.engine.coinsThisRun);
     this.missions.updateProgress?.('DISTANCE', Math.floor(this.engine.distance));
 
     // Anti-Cheat payload submit
     const runPayload = {
-      runId   : 'run_' + Math.random().toString(36).substr(2, 9),
-      score   : this.engine.score,
+      runId: 'run_' + Math.random().toString(36).substr(2, 9),
+      score: this.engine.score,
       distance: Math.floor(this.engine.distance),
-      coins   : this.engine.coinsThisRun,
-      seed    : 948172
+      coins: this.engine.coinsThisRun,
+      seed: 948172
     };
     await this.network.submitRunResult(runPayload);
 
@@ -410,8 +406,8 @@ class Application {
     this.duelView.hideDuelHUD();
     this.screenManager.showGameOverModal(
       {
-        score       : this.engine.score,
-        distance    : this.engine.distance,
+        score: this.engine.score,
+        distance: this.engine.distance,
         coinsThisRun: this.engine.coinsThisRun
       },
       result
@@ -538,8 +534,8 @@ class Application {
       this.battlePassView.render();
     } else {
       const msgs = {
-        TIER_LOCKED     : 'Reach this tier first!',
-        ALREADY_CLAIMED : 'Already claimed!',
+        TIER_LOCKED: 'Reach this tier first!',
+        ALREADY_CLAIMED: 'Already claimed!',
         PREMIUM_REQUIRED: 'Upgrade to Cyber Elite first!',
         INSUFFICIENT_GEMS: 'Not enough Gems!'
       };
@@ -569,7 +565,7 @@ class Application {
       this.achievementsView.render();
     } else {
       const msgs = {
-        NOT_UNLOCKED   : 'Complete the achievement first!',
+        NOT_UNLOCKED: 'Complete the achievement first!',
         ALREADY_CLAIMED: 'Already claimed!'
       };
       alert(msgs[result.reason] || 'Cannot claim this reward.');
